@@ -1,0 +1,14 @@
+E:\Dot Net\Hospital-Management-System\DAL\bin\Debug\net10.0\DAL.deps.json
+E:\Dot Net\Hospital-Management-System\DAL\bin\Debug\net10.0\DAL.runtimeconfig.json
+E:\Dot Net\Hospital-Management-System\DAL\bin\Debug\net10.0\DAL.dll
+E:\Dot Net\Hospital-Management-System\DAL\bin\Debug\net10.0\DAL.pdb
+E:\Dot Net\Hospital-Management-System\DAL\obj\Debug\net10.0\DAL.csproj.AssemblyReference.cache
+E:\Dot Net\Hospital-Management-System\DAL\obj\Debug\net10.0\DAL.GeneratedMSBuildEditorConfig.editorconfig
+E:\Dot Net\Hospital-Management-System\DAL\obj\Debug\net10.0\DAL.AssemblyInfoInputs.cache
+E:\Dot Net\Hospital-Management-System\DAL\obj\Debug\net10.0\DAL.AssemblyInfo.cs
+E:\Dot Net\Hospital-Management-System\DAL\obj\Debug\net10.0\DAL.csproj.CoreCompileInputs.cache
+E:\Dot Net\Hospital-Management-System\DAL\obj\Debug\net10.0\DAL.dll
+E:\Dot Net\Hospital-Management-System\DAL\obj\Debug\net10.0\refint\DAL.dll
+E:\Dot Net\Hospital-Management-System\DAL\obj\Debug\net10.0\DAL.pdb
+E:\Dot Net\Hospital-Management-System\DAL\obj\Debug\net10.0\DAL.genruntimeconfig.cache
+E:\Dot Net\Hospital-Management-System\DAL\obj\Debug\net10.0\ref\DAL.dll

@@ -1,0 +1,102 @@
+﻿@model IEnumerable<BLL.DTOs.DoctorDTO>
+@{
+    ViewData["Title"] = "HMS Directory & Dashboard";
+    var analytics = ViewBag.Analytics as Dictionary<string, dynamic>;
+}
+
+<div class="row my-4">
+    <div class="col-md-3">
+        <div class="p-3 bg-light border rounded text-center">
+            <h6>Active Medical Personnel</h6>
+            <h3>@(analytics?["TotalActiveStaff"] ?? 0)</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="p-3 bg-info text-white border rounded text-center">
+            <h6>Active Admitted Patients</h6>
+            <h3>@(analytics?["AggregatedPatientLoad"] ?? 0)</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="p-3 bg-danger text-white border rounded text-center">
+            <h6>Fully Booked Schedules</h6>
+            <h3>@(analytics?["FullyBookedClinicians"] ?? 0)</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="p-3 bg-success text-white border rounded text-center">
+            <h6>Projected Department Revenue</h6>
+            <h3>BDT @(analytics?["ProjectedRevenue"] ?? 0)</h3>
+        </div>
+    </div>
+</div>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-success">@TempData["Msg"]</div>
+}
+@if (TempData["Err"] != null)
+{
+    <div class="alert alert-danger">@TempData["Err"]</div>
+}
+
+<form method="get" class="row g-2 border p-3 rounded mb-4 bg-white shadow-sm">
+    <div class="col-md-3">
+        <input type="text" name="specialty" value="@ViewBag.SelectedSpecialty" placeholder="Filter Specialty..." class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <select name="status" class="form-control">
+            <option value="">-- All Statuses --</option>
+            <option value="Available">Available</option>
+            <option value="RestrictingAdmission">Restricting Admission</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input type="number" name="maxFee" value="@ViewBag.SelectedMaxFee" placeholder="Max Consultation Fee (BDT)" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+    </div>
+</form>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Medical Personnel Directory</h2>
+    <a asp-action="Create" class="btn btn-success">Register New Doctor</a>
+</div>
+
+<table class="table table-hover align-middle shadow-sm bg-white rounded">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Base Fee</th>
+            <th>Daily Progress</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td><strong>@item.Name</strong></td>
+                <td>@item.Specialization</td>
+                <td>BDT @item.ConsultationFee</td>
+                <td>@item.CurrentAppointmentCount / @item.MaxDailyAppointments Allocated</td>
+                <td>
+                    <span class="badge @(item.DutyStatus == "Available" ? "bg-success" : "bg-danger")">@item.DutyStatus</span>
+                </td>
+                <td>
+                    <form asp-action="BookAppointmentSlot" asp-route-id="@item.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Book Appointment</button>
+                    </form> |
+                    <a asp-action="ViewPatientBill" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Generate Billing Sheet</a> |
+                    <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-sm btn-secondary">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Remove</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

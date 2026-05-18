@@ -1,0 +1,53 @@
+﻿@model BLL.DTOs.DoctorDTO
+@{
+    ViewData["Title"] = "Modify Profile";
+    bool CheckDepartment(int id) => Model.DeptId == id;
+}
+
+<h1>Modify Practitioner Settings</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Update">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Specialization" class="form-label"></label>
+                <input asp-for="Specialization" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="ConsultationFee" class="form-label"></label>
+                <input asp-for="ConsultationFee" type="number" step="0.01" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="MaxDailyAppointments" class="form-label"></label>
+                <input asp-for="MaxDailyAppointments" type="number" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="CurrentAppointmentCount" class="form-label"></label>
+                <input asp-for="CurrentAppointmentCount" type="number" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Duty Status</label>
+                <select asp-for="DutyStatus" class="form-select">
+                    <option value="Available">Available</option>
+                    <option value="RestrictingAdmission">Restricting Admission</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Department Assignment</label>
+                <select name="DeptId" class="form-select">
+                    @foreach (var item in ViewBag.Departments)
+                    {
+                        <option selected="@CheckDepartment(item.Id)" value="@item.Id">@item.Name</option>
+                    }
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a asp-action="Index" class="btn btn-link">Cancel</a>
+        </form>
+    </div>
+</div>

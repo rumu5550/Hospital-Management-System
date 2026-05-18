@@ -1,0 +1,15 @@
+E:\Dot Net\Hospital-Management-System\BLL\bin\Debug\net10.0\BLL.deps.json
+E:\Dot Net\Hospital-Management-System\BLL\bin\Debug\net10.0\BLL.dll
+E:\Dot Net\Hospital-Management-System\BLL\bin\Debug\net10.0\BLL.pdb
+E:\Dot Net\Hospital-Management-System\BLL\obj\Debug\net10.0\BLL.GeneratedMSBuildEditorConfig.editorconfig
+E:\Dot Net\Hospital-Management-System\BLL\obj\Debug\net10.0\BLL.AssemblyInfoInputs.cache
+E:\Dot Net\Hospital-Management-System\BLL\obj\Debug\net10.0\BLL.AssemblyInfo.cs
+E:\Dot Net\Hospital-Management-System\BLL\obj\Debug\net10.0\BLL.csproj.CoreCompileInputs.cache
+E:\Dot Net\Hospital-Management-System\BLL\obj\Debug\net10.0\BLL.dll
+E:\Dot Net\Hospital-Management-System\BLL\obj\Debug\net10.0\refint\BLL.dll
+E:\Dot Net\Hospital-Management-System\BLL\obj\Debug\net10.0\BLL.pdb
+E:\Dot Net\Hospital-Management-System\BLL\obj\Debug\net10.0\ref\BLL.dll
+E:\Dot Net\Hospital-Management-System\BLL\bin\Debug\net10.0\DAL.dll
+E:\Dot Net\Hospital-Management-System\BLL\bin\Debug\net10.0\DAL.pdb
+E:\Dot Net\Hospital-Management-System\BLL\obj\Debug\net10.0\BLL.csproj.AssemblyReference.cache
+E:\Dot Net\Hospital-Management-System\BLL\obj\Debug\net10.0\BLL.csproj.Up2Date

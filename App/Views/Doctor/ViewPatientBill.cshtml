@@ -1,0 +1,43 @@
+﻿@model BLL.DTOs.BillingCalculationDTO
+@{
+    ViewData["Title"] = "Patient Billing Output Document";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg mx-auto" style="max-width: 600px;">
+        <div class="card-header bg-dark text-white text-center py-3">
+            <h4>🏥 Central Hospital Receipt Invoice</h4>
+        </div>
+        <div class="card-body p-4">
+            <h5>Billing Parameter Config</h5>
+            <form method="get" class="row g-2 my-3 p-2 bg-light rounded">
+                <input type="hidden" name="id" value="@Model.DoctorId" />
+                <div class="col-8">
+                    <select name="insuranceTier" class="form-select">
+                        <option value="None" selected=@(Model.InsuranceTier == "None")>No Insurance Coverage</option>
+                        <option value="Silver" selected=@(Model.InsuranceTier == "Silver")>Silver Tier Protection (10%)</option>
+                        <option value="Gold" selected=@(Model.InsuranceTier == "Gold")>Gold Tier Protection (20%)</option>
+                    </select>
+                </div>
+                <div class="col-4">
+                    <button type="submit" class="btn btn-sm btn-dark w-100 h-100">Recalculate</button>
+                </div>
+            </form>
+
+            <hr />
+            <table class="table table-borderless fs-5">
+                <tr><td><strong>Practitioner Assigned:</strong></td><td class="text-end">@Model.DoctorName</td></tr>
+                <tr><td>Doctor Base Fee:</td><td class="text-end">BDT  @Model.BaseFee.ToString("F2")</td></tr>
+                <tr><td>Gov Medical Tax (5%):</td><td class="text-end text-danger">+BDT  @Model.ServiceTax.ToString("F2")</td></tr>
+                <tr><td>Insurance Deductions applied:</td><td class="text-end text-success">-BDT  @Model.InsuranceDiscount.ToString("F2")</td></tr>
+                <tr class="border-top text-primary">
+                    <td><h3>Total Due:</h3></td>
+                    <td class="text-end"><h3>BDT  @Model.NetPayableAmount.ToString("F2")</h3></td>
+                </tr>
+            </table>
+        </div>
+        <div class="card-footer bg-light text-center">
+            <a asp-action="Index" class="btn btn-secondary btn-sm">Return to Roster Overview</a>
+        </div>
+    </div>
+</div>

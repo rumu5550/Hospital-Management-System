@@ -1,0 +1,29 @@
+﻿@model BLL.DTOs.DepartmentDTO
+@{
+    ViewData["Title"] = "Add Department Unit";
+}
+
+<h1>Register New Clinical Department</h1>
+<hr />
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Department Name</label>
+                <input asp-for="Name" class="form-control" placeholder="e.g., Cardiology, Pediatrics" required />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BlockFloor" class="form-label">Location Details</label>
+                <input asp-for="BlockFloor" class="form-control" placeholder="e.g., Building B, 4th Floor" required />
+                <span asp-validation-for="BlockFloor" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">Save Department Context</button>
+            <a asp-action="Index" class="btn btn-link">Back to List</a>
+        </form>
+    </div>
+</div>

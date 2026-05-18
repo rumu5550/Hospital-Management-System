@@ -1,0 +1,15 @@
+﻿@model BLL.DTOs.DepartmentDTO
+@{
+    ViewData["Title"] = "Remove Department Context";
+}
+
+<div class="alert alert-danger my-4 shadow-sm">
+    <h3>⚠️ Danger Zone: Remove Department Unit?</h3>
+    <p>Are you sure you want to permanently delete the <strong>@Model.Name</strong> unit context located at <strong>@Model.BlockFloor</strong>?</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" name="Decision" value="Yes" class="btn btn-danger px-4">Yes, Delete Unit</button>
+        <button type="submit" name="Decision" value="No" class="btn btn-light px-4">Cancel</button>
+    </form>
+</div>

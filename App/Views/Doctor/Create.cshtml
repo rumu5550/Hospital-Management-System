@@ -1,0 +1,46 @@
+﻿@model BLL.DTOs.DoctorDTO
+@{
+    ViewData["Title"] = "Register Doctor";
+}
+
+<h1>Register New Clinician Profile</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" required />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Specialization" class="form-label"></label>
+                <input asp-for="Specialization" class="form-control" required />
+                <span asp-validation-for="Specialization" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ConsultationFee" class="form-label"></label>
+                <input asp-for="ConsultationFee" type="number" step="0.01" class="form-control" required />
+                <span asp-validation-for="ConsultationFee" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MaxDailyAppointments" class="form-label">Max Appointments Limit</label>
+                <input asp-for="MaxDailyAppointments" type="number" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Assigned Clinic Department</label>
+                <select name="DeptId" class="form-select" required>
+                    <option selected disabled>-- Choose Department Context --</option>
+                    @foreach (var dept in ViewBag.Departments)
+                    {
+                        <option value="@dept.Id">@dept.Name (@dept.BlockFloor)</option>
+                    }
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Profile to System</button>
+            <a asp-action="Index" class="btn btn-link">Back to Roster</a>
+        </form>
+    </div>
+</div>
